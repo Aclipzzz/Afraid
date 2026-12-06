@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3fd5xpx7ccfp"]
 
 [ext_resource type="PackedScene" uid="uid://b8s7yngpmblux" path="res://Prefabs/player.tscn" id="1_l3asx"]
-[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="2_orww4"]
+[ext_resource type="PackedScene" uid="uid://bgdiqlig0qitn" path="res://Prefabs/Monster.tscn" id="2_orww4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
 
@@ -29,7 +29,6 @@ scale = Vector2(0.63468194, 0.63468194)
 position = Vector2(575.99994, 337)
 scale = Vector2(1.4805485, 2.0945046)
 
-[node name="DialogueStateContext" type="Node" parent="." unique_id=846655737 node_paths=PackedStringArray("target")]
-script = ExtResource("2_orww4")
-target = NodePath("../player")
-metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+[node name="Monster" parent="." unique_id=1374004591 instance=ExtResource("2_orww4")]
+position = Vector2(393, 514)
+scale = Vector2(183.99994, 183.99995)

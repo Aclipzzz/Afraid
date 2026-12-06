@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bgdiqlig0qitn"]
+
+[ext_resource type="Script" uid="uid://digodrkgixumw" path="res://Scripts/monster.gd" id="1_d2ygd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jjay"]
+size = Vector2(1.0714288, 1.0714285)
+
+[node name="Monster" type="MeshInstance2D" unique_id=1374004591]
+scale = Vector2(28, 28.000002)
+mesh = SubResource("BoxMesh_6jjay")
+script = ExtResource("1_d2ygd")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=411858711]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1811324251]
+scale = Vector2(0.9999998, 1)
+shape = SubResource("RectangleShape2D_6jjay")

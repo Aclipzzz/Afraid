@@ -2,6 +2,7 @@ extends RigidBody2D
 
 
 func _ready() -> void:
+	#DialogueManager.show_example_dialogue_balloon(load("res://dialogue/test1234.dialogue"), "start" )
 	pass
 
 func _process(delta: float) -> void:

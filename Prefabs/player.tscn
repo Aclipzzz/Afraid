@@ -8,6 +8,9 @@
 size = Vector3(1, 2.0146484, 0.37695313)
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=1679163939]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 script = ExtResource("1_y6xdh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1275498514]

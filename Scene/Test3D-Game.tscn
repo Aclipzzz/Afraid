@@ -8,9 +8,6 @@
 [node name="player" parent="." unique_id=1624758038 instance=ExtResource("1_pqh63")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3337545, 2.266636, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=525917246]
-transform = Transform3D(1, 0, 0, 0, 0.98092747, 0.19437405, 0, -0.19437405, 0.98092747, 0, 6.046695, 5.362624)
-
 [node name="GridMap" type="GridMap" parent="." unique_id=1073742389]
 mesh_library = ExtResource("2_7fgbf")
 cell_size = Vector3(1, 1, 1)
@@ -20,3 +17,9 @@ data = {
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=267946174]
 transform = Transform3D(1, 0, 0, 0, 0.47863817, 0.87801224, 0, -0.87801224, 0.47863817, 0, 2.2491477, 0)
+
+[node name="Cam_Anchor" type="Node3D" parent="." unique_id=1571240573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3337545, 2.266636, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Cam_Anchor" unique_id=525917246]
+transform = Transform3D(1, 0, 0, 0, 0.98092747, 0.19437405, 0, -0.19437405, 0.98092747, 2.3337545, 3.7800593, 5.362624)

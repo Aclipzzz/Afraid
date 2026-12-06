@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d0sq7qsvbtgvr"]
+
+[ext_resource type="PackedScene" uid="uid://5hp4g7ej6p1p" path="res://Prefabs/Tiles/Tiles.tscn" id="1_2jrmi"]
+
+[node name="Node3D" type="Node3D" unique_id=928226842]
+
+[node name="MultiMeshInstance3D" parent="." unique_id=1941173993 instance=ExtResource("1_2jrmi")]

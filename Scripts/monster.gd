@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 			_state_Chase()
 
 func _state_idle():
-	visible = false
+	#Just hide and wait for the player to make enough noise
 	pass
 	
 func _state_Chase():

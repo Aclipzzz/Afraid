@@ -2,17 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://b8s7yngpmblux" path="res://Prefabs/player.tscn" id="1_pqh63"]
 [ext_resource type="MeshLibrary" uid="uid://c4bkuo81ljnug" path="res://Prefabs/Tiles/ye.meshlib" id="2_7fgbf"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_jy7gk"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_x1bmr"]
+[ext_resource type="Resource" uid="uid://cptfoggk2ok67" path="res://addons/phantom_camera/examples/resources/tween/player_phantom_camera_3d_tween.tres" id="5_jy7gk"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_omxxq"]
+
+[sub_resource type="Resource" id="Resource_wg1pr"]
+script = ExtResource("5_omxxq")
 
 [node name="Node3D" type="Node3D" unique_id=1503552053]
-
-[node name="player" parent="." unique_id=1624758038 instance=ExtResource("1_pqh63")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3337545, 2.357174, 0)
-
-[node name="Cam_Anchor" type="Node3D" parent="player" unique_id=1571240573]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.090538025, 0)
-
-[node name="Camera3D" type="Camera3D" parent="player/Cam_Anchor" unique_id=525917246]
-transform = Transform3D(1, 0, 0, 0, 0.98092747, 0.19437405, 0, -0.19437405, 0.98092747, 2.109, 3.78, 5.363)
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1073742389]
 mesh_library = ExtResource("2_7fgbf")
@@ -24,3 +22,40 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=267946174]
 transform = Transform3D(1, 0, 0, 0, 0.47863817, 0.87801224, 0, -0.87801224, 0.47863817, 0, 2.2491477, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=525917246]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.98092747, 0.19437408, 0, -0.19437402, 0.9809275, -2.3337545, 4.7684183, 5.8855653)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=705929934]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_jy7gk")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="Player" type="Node" parent="." unique_id=1056852437]
+
+[node name="player" parent="Player" unique_id=1624758038 instance=ExtResource("1_pqh63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3337545, 2.357174, 0)
+
+[node name="Cam_Anchor" type="Node3D" parent="Player/player" unique_id=1571240573]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.090538025, 0)
+
+[node name="PhantomCamera3D" type="Node3D" parent="Player" unique_id=876929236 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.98092747, 0.19437408, 0, -0.19437402, 0.9809275, -2.3337545, 4.7684183, 5.8855653)
+script = ExtResource("3_x1bmr")
+follow_mode = 5
+follow_target = NodePath("../player")
+tween_resource = ExtResource("5_jy7gk")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_wg1pr")
+follow_offset = Vector3(0, 1.245, 0)
+follow_distance = 6.0
+dead_zone_width = Vector2(0.077, 0.077)
+dead_zone_height = Vector2(0.15598777, 0.15598777)
+dead_zone_depth = Vector2(2, 1)
+spring_length = 6.0
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

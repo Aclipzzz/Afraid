@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d3fd5xpx7ccfp"]
+
+[ext_resource type="PackedScene" uid="uid://b8s7yngpmblux" path="res://Prefabs/player.tscn" id="1_l3asx"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="2_orww4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jjay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jjay"]
+size = Vector2(1, 1.0270271)
+
+[node name="Node2D" type="Node2D" unique_id=252336813]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=537756759]
+position = Vector2(578, 648.75)
+scale = Vector2(1158, 18.5)
+mesh = SubResource("BoxMesh_6jjay")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D" unique_id=1303757732]
+position = Vector2(0, -0.013523102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeshInstance2D/StaticBody2D" unique_id=1590649318]
+shape = SubResource("RectangleShape2D_6jjay")
+
+[node name="player" parent="." unique_id=886249692 instance=ExtResource("1_l3asx")]
+position = Vector2(71, 605)
+scale = Vector2(0.63468194, 0.63468194)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1169495432]
+position = Vector2(575.99994, 337)
+scale = Vector2(1.4805485, 2.0945046)
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=846655737 node_paths=PackedStringArray("target")]
+script = ExtResource("2_orww4")
+target = NodePath("../player")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"

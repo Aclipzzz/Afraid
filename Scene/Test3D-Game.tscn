@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_x1bmr"]
 [ext_resource type="Resource" uid="uid://cptfoggk2ok67" path="res://addons/phantom_camera/examples/resources/tween/player_phantom_camera_3d_tween.tres" id="5_jy7gk"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_omxxq"]
+[ext_resource type="PackedScene" uid="uid://bxga1ch2m0yr3" path="res://Prefabs/Interactable.tscn" id="7_omxxq"]
 
 [sub_resource type="Resource" id="Resource_wg1pr"]
 script = ExtResource("5_omxxq")
@@ -59,3 +60,6 @@ spring_length = 6.0
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Interactable" parent="." unique_id=1091202236 instance=ExtResource("7_omxxq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1833975, 1.6594088, -2.3058248)

@@ -41,3 +41,7 @@ func _Movement():
 	if Input.is_action_just_pressed("Rotate_CounterClockwise"):
 		$"../Cam_Anchor".rotate_y(Rotation_angle)
 		print($"../Cam_Anchor".rotation)
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	print(area.name)

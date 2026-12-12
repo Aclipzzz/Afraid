@@ -1,15 +1,25 @@
 [gd_scene format=3 uid="uid://bxga1ch2m0yr3"]
 
+[ext_resource type="Script" uid="uid://c5mlp6r4mts0r" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_3d.gd" id="1_51vf1"]
+[ext_resource type="Resource" uid="uid://b7gn1xlgbijhe" path="res://DialoguePlace/Interactable.dialogue" id="2_mxe4h"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_6jjay"]
-size = Vector3(3.3283691, 0.98828125, 2.9560547)
+size = Vector3(1.2939453, 1.7246094, 3.51828)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gaq5w"]
 size = Vector3(1, 2.0390625, 1)
 
-[node name="Area3D" type="Area3D" unique_id=1091202236]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1640166575 groups=["Interactable"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=911337128]
+[node name="DialogueActionable3D" type="Area3D" parent="." unique_id=1208869588]
+script = ExtResource("1_51vf1")
+dialogue_resource = ExtResource("2_mxe4h")
+dialogue_cue = "start"
+metadata/_custom_type_script = "uid://c5mlp6r4mts0r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DialogueActionable3D" unique_id=2091248173 groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0198822)
 shape = SubResource("BoxShape3D_6jjay")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1048769135]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1048769135 groups=["Interactable"]]
 mesh = SubResource("BoxMesh_gaq5w")

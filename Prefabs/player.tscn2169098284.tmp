@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b8s7yngpmblux"]
+
+[ext_resource type="Script" uid="uid://chgh02gy72hch" path="res://Scripts/player.gd" id="1_y6xdh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b4j8c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6jjay"]
+size = Vector3(1, 2.0146484, 0.37695313)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1679163939]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 1.5
+gravity_scale = 3.36
+script = ExtResource("1_y6xdh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1275498514]
+transform = Transform3D(0.39784324, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_b4j8c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1280936349]
+shape = SubResource("BoxShape3D_6jjay")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=350785593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=944484174]
+shape = SubResource("BoxShape3D_6jjay")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_shape_entered" from="Area3D" to="." method="_on_area_3d_body_shape_entered"]

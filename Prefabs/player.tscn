@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b8s7yngpmblux"]
 
 [ext_resource type="Script" uid="uid://chgh02gy72hch" path="res://Scripts/player.gd" id="1_y6xdh"]
+[ext_resource type="Script" uid="uid://c5mlp6r4mts0r" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_3d.gd" id="2_5wxv7"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_b4j8c"]
 
@@ -22,9 +23,16 @@ mesh = SubResource("PlaneMesh_b4j8c")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1280936349]
 shape = SubResource("BoxShape3D_6jjay")
 
+[node name="DialogueActionable3D" type="Area3D" parent="." unique_id=1037457129]
+script = ExtResource("2_5wxv7")
+metadata/_custom_type_script = "uid://c5mlp6r4mts0r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DialogueActionable3D" unique_id=172319157]
+shape = SubResource("BoxShape3D_6jjay")
+
 [node name="Area3D" type="Area3D" parent="." unique_id=350785593]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=944484174]
 shape = SubResource("BoxShape3D_6jjay")
 
-[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_shape_entered" from="Area3D" to="." method="_on_area_3d_body_shape_entered"]

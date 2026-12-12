@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7gn1xlgbijhe"
+path="res://.godot/imported/Interactable.dialogue-dc5598a337a17e49db135ac01d23c843.tres"
+
+[deps]
+
+source_file="res://DialoguePlace/Interactable.dialogue"
+dest_files=["res://.godot/imported/Interactable.dialogue-dc5598a337a17e49db135ac01d23c843.tres"]
+
+[params]
+
+defaults=true
